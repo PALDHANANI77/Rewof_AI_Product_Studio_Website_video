@@ -1,0 +1,14 @@
+.page-process .page-intro { padding-block: 62px 12px; }
+.page-process .page-intro h1 { max-width: 900px; margin: 15px 0 20px; font-size: clamp(44px, 7.4vw, 88px); font-weight: 760; letter-spacing: -.065em; line-height: 1.05; }
+.page-process .page-intro .lead { max-width: 760px; }
+.page-process .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.page-process .step { padding: 22px; border: 1px solid #ffffff18; border-radius: 20px; background: linear-gradient(145deg, #151e2de8, #0c121ce8); }
+.page-process .step::before { counter-increment: step; color: var(--accent); content: "0" counter(step); font-weight: 900; letter-spacing: 1px; }
+.page-process .step h2 { margin: 8px 0; font-size: 19px; }
+.page-process .step p { margin: 0; color: var(--muted); font-size: 14px; }
+.page-process .principles { margin-top: 22px; }
+@media (max-width: 900px) { .page-process .steps { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .page-process .page-intro { padding-top: 44px; }
+  .page-process .page-intro h1 { font-size: clamp(42px, 12vw, 68px); letter-spacing: -.055em; }
+}

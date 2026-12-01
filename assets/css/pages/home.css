@@ -1,0 +1,98 @@
+.page-home .hero {
+  position: relative;
+  display: grid;
+  min-height: min(720px, calc(100svh - 72px));
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 46px;
+  padding-block: clamp(64px, 9vw, 120px);
+  perspective: 1200px;
+}
+.page-home .hero > div:first-child { position: relative; z-index: 1; }
+.page-home .hero h1 {
+  max-width: 800px;
+  margin: 15px 0 20px;
+  font-size: clamp(44px, 7.4vw, 88px);
+  font-weight: 760;
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+.page-home .hero h1 span {
+  background: linear-gradient(100deg, var(--accent), #b3dcff 55%, var(--accent2));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.page-home .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px; }
+.page-home .proof { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; }
+.page-home .proof span { padding: 8px 12px; border: 1px solid #ffffff16; border-radius: 99px; background: #ffffff06; }
+.page-home .proof b { color: var(--text); }
+.page-home .showcase {
+  position: relative;
+  min-height: 440px;
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  overflow: hidden;
+  border: 1px solid #ffffff2b;
+  border-radius: 34px;
+  background: radial-gradient(ellipse at 50% 48%, #31346a77, transparent 48%), linear-gradient(145deg, #1b2538, #0c121e 74%);
+  box-shadow: 0 30px 90px #0008, inset 0 1px #ffffff18;
+  transform-style: preserve-3d;
+  transition: transform .25s ease-out, box-shadow .35s ease;
+}
+.page-home .showcase::before, .page-home .showcase::after {
+  position: absolute;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.page-home .showcase::before { inset: 12% 8%; transform: rotate(-22deg); }
+.page-home .showcase::after { inset: 20% 17%; transform: rotate(26deg); border-color: #7cf4cc22; }
+.page-home .orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(180px, 21vw, 260px);
+  height: clamp(180px, 21vw, 260px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #fff 0, #a8fff0 7%, #7cf4cc 19%, #777fdb 54%, #242b50 78%);
+  filter: drop-shadow(0 0 45px #7cf4cc55);
+  animation: home-orb-float 7s ease-in-out infinite;
+}
+.page-home .ring { position: absolute; top: 50%; left: 50%; z-index: 1; width: 78%; height: 32%; transform: translate(-50%, -50%) rotate(-24deg); border: 1px solid #7cf4cc70; border-radius: 50%; }
+.page-home .ring.r2 { transform: translate(-50%, -50%) rotate(32deg); border-color: #a3a4ff75; }
+.page-home .mini { position: absolute; z-index: 2; padding: 12px 14px; border: 1px solid #ffffff25; border-radius: 15px; background: #0a101bdc; box-shadow: 0 10px 30px #0004; color: var(--muted); font-size: 12px; backdrop-filter: blur(8px); }
+.page-home .mini b { display: block; color: var(--text); font-size: 14px; }
+.page-home .m1 { top: 24px; left: 20px; transform: translateZ(35px); }
+.page-home .m2 { top: 130px; right: 20px; transform: translateZ(55px); }
+.page-home .m3 { bottom: 22px; left: 28px; transform: translateZ(45px); }
+.page-home .m4 { right: 20px; bottom: 22px; transform: translateZ(65px); }
+@keyframes home-orb-float {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -12px; scale: 1.035; }
+}
+@media (max-width: 900px) {
+  .page-home .hero { min-height: 0; grid-template-columns: 1fr; gap: 36px; padding-block: 52px; }
+  .page-home .showcase { min-height: 380px; }
+}
+@media (max-width: 700px) {
+  .page-home .hero h1 { font-size: clamp(42px, 12vw, 68px); letter-spacing: -.055em; }
+  .page-home .showcase { min-height: 330px; }
+}
+@media (max-width: 480px) {
+  .page-home .showcase { min-height: 290px; }
+  .page-home .orb { width: 175px; height: 175px; }
+  .page-home .ring { width: 88%; }
+  .page-home .mini { padding: 9px 10px; font-size: 10px; }
+  .page-home .mini b { font-size: 12px; }
+  .page-home .m1 { top: 15px; left: 12px; }
+  .page-home .m2 { top: 100px; right: 10px; }
+  .page-home .m3 { bottom: 14px; left: 12px; }
+  .page-home .m4 { right: 10px; bottom: 14px; }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .page-home .showcase { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .orb { animation: none; }
+}
